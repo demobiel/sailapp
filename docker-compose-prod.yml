@@ -5,7 +5,6 @@ services:
     container_name: sailapp
     ports:
       - '3000:3000'
-      - '80:5180'
     environment:
       - NODE_ENV=production
       - PORT=3000
