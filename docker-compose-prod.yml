@@ -3,8 +3,10 @@ services:
     build: .
     image: sailapp:latest
     container_name: sailapp
-    ports:
-      - '3000:3000'
+    # Geen publieke poort meer: NPM bereikt de container intern via
+    # de containernaam (sailapp:3000) op het gedeelde nginx_proxy-netwerk.
+    expose:
+      - '3000'
     environment:
       - NODE_ENV=production
       - PORT=3000
@@ -16,3 +18,10 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    networks:
+      - nginx_proxy
+
+networks:
+  # Bestaand, door NPM beheerd netwerk waar alle front-containers op zitten.
+  nginx_proxy:
+    external: true
